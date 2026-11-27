@@ -1,0 +1,26 @@
+{
+  "_help": "Juridinį įmonės pavadinimą iš LEA duomenų (pvz. UAB „Viada LT“) paverčia viešu prekės ženklu (Viada). 'match' ieškomas (mažosiomis raidėmis) pavadinime, pašalinus teisinę formą ir kabutes. Galioja pirma tinkama taisyklė. Savo eilutes pridėkite 'rules' sąrašo viršuje.",
+  "rules": [
+    { "match": "circle k", "brand": "Circle K" },
+    { "match": "statoil", "brand": "Circle K" },
+    { "match": "viada", "brand": "Viada" },
+    { "match": "orlen", "brand": "ORLEN" },
+    { "match": "mažeikių nafta", "brand": "ORLEN" },
+    { "match": "neste", "brand": "Neste" },
+    { "match": "baltic petroleum", "brand": "Baltic Petroleum" },
+    { "match": "skulas", "brand": "Skulas" },
+    { "match": "emsi", "brand": "Emsi" },
+    { "match": "alauša", "brand": "Alauša" },
+    { "match": "saurida", "brand": "Saurida" },
+    { "match": "amic", "brand": "AMIC" },
+    { "match": "jozita", "brand": "Jozita" },
+    { "match": "ecoil", "brand": "Ecoil" },
+    { "match": "virši", "brand": "Virši" }
+  ],
+  "legalForms": [
+    "uždaroji akcinė bendrovė", "akcinė bendrovė", "individuali įmonė", "mažoji bendrija",
+    "žemės ūkio bendrovė", "kooperatinė bendrovė", "tikroji ūkinė bendrija",
+    "uab", "ab", "iį", "ii", "mb", "žūb", "kb", "tūb"
+  ],
+  "suffixes": ["lt", "lietuva", "lithuania", "lietuvoje"]
+}

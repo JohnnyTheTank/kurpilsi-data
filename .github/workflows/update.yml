@@ -1,0 +1,86 @@
+name: Update fuel prices
+
+# LEA publishes prices at 10:00 Lithuanian time on working days.
+# GitHub cron is UTC only, so it runs at :15 and :45 between 07:00 and 12:59 UTC:
+#   winter (UTC+2): 09:15 ... 14:45 Vilnius     summer (UTC+3): 10:15 ... 15:45 Vilnius
+# scripts/update.mjs converts to Europe/Vilnius time itself (summer/winter time handled):
+# it starts checking at 10:15, stops once today's data is saved, retries every 30 min
+# and reports an error if a working day still has no valid data after 14:00.
+on:
+  schedule:
+    - cron: '15,45 7-12 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Ignore the time window (manual test)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+      failed: ${{ steps.update.outputs.failed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Download and check LEA prices
+        id: update
+        env:
+          LEA_TOKEN: ${{ secrets.LEA_TOKEN }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+        run: node scripts/update.mjs
+
+      - name: Commit new data
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "kurpilsi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "Kainos: $(node -p "require('./public/status.json').dataDate")"
+          git push
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # includes the commit just pushed by the update job
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Publish to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+  report:
+    needs: [update, deploy]
+    if: always() && needs.update.outputs.failed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail on a working day without data (GitHub sends an e-mail)
+        run: |
+          echo "::error::No valid fuel prices for today by 14:00 Vilnius time. The last good data was kept. See the 'update' job summary."
+          exit 1

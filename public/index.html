@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KurPilsi – degalų kainų duomenys</title>
+  <style>
+    :root { --primary: #3BA3DC; --bg: #F2F8FC; --surface: #FFFFFF; --fg: #12202B; --muted: #5A6B78; --line: #D6E6F1; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #140A20; --surface: #1E1030; --fg: #EEE8F6; --muted: #A99BBE; --line: #33224A; --primary: #6CC4F2; } }
+    body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+    main { max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 16px 0; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
+    dt { color: var(--muted); }
+    dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+    a { color: var(--primary); }
+    .muted { color: var(--muted); }
+    code { background: var(--bg); padding: 1px 5px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>⛽ KurPilsi – degalų kainų duomenys</h1>
+  <p class="muted">Oficialios Lietuvos degalinių kainos, atnaujinamos kiekvieną darbo dieną apie 10:15.</p>
+  <div class="card">
+    <dl id="status"><dt>Būsena</dt><dd>Kraunama…</dd></dl>
+  </div>
+  <div class="card">
+    <b>Failai</b>
+    <ul>
+      <li><a href="latest.json">latest.json</a> – naujausios kainos (LEA formatas)</li>
+      <li><a href="status.json">status.json</a> – paskutinio atnaujinimo informacija</li>
+      <li><a href="history.json">history.json</a> – kasdieniai vidurkiai (visa istorija)</li>
+      <li><code>history/YYYY-MM-DD.json</code>, <code>raw/YYYY-MM-DD.json</code> – atskiros dienos</li>
+    </ul>
+  </div>
+  <p class="muted">Duomenų šaltinis: Lietuvos energetikos agentūra (LEA), <a href="https://degalukainos.ena.lt/">degalukainos.ena.lt</a>. Kainos be lojalumo kortelių nuolaidų.</p>
+</main>
+<script>
+  fetch('status.json', { cache: 'no-store' }).then((r) => r.json()).then((s) => {
+    const row = (k, v) => `<dt>${k}</dt><dd>${v ?? '—'}</dd>`;
+    document.getElementById('status').innerHTML =
+      row('Duomenų data', s.dataDate) +
+      row('Atnaujinta', s.updatedAt ? new Date(s.updatedAt).toLocaleString('lt-LT', { timeZone: 'Europe/Vilnius' }) : null) +
+      row('Degalinių', s.stations) +
+      row('Istorijos dienų', s.historyDays) +
+      (s.lastError ? row('Paskutinė klaida', s.lastError) : '');
+  }).catch(() => { document.getElementById('status').innerHTML = '<dt>Būsena</dt><dd>Duomenų dar nėra</dd>'; });
+</script>
+</body>
+</html>
