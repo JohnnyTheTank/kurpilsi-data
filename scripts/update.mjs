@@ -238,7 +238,16 @@ async function main() {
 
   let dl, v;
   try {
-    dl = await download();
+    // SEED_FILE (manual run, input "seed"): a saved LEA response from the repo instead of the live API,
+    // e.g. to fill an empty repo on a weekend. It goes through exactly the same checks.
+    const seed = (process.env.SEED_FILE || '').trim();
+    if (seed) {
+      const text = await fs.readFile(path.resolve(ROOT, seed), 'utf8');
+      dl = { text, json: JSON.parse(text) };
+      log(`Seed file: ${seed}`);
+    } else {
+      dl = await download();
+    }
     v = validate(dl.json);
   } catch (e) {
     v = { ok: false, problems: [`nepavyko atsisiųsti: ${e.message}`] };

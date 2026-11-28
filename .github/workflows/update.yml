@@ -15,6 +15,10 @@ on:
         description: 'Ignore the time window (manual test)'
         type: boolean
         default: true
+      seed:
+        description: 'Optional: path of a saved LEA response in the repo to use instead of the API'
+        type: string
+        default: ''
 
 concurrency:
   group: update-prices
@@ -41,6 +45,7 @@ jobs:
         env:
           LEA_TOKEN: ${{ secrets.LEA_TOKEN }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+          SEED_FILE: ${{ github.event_name == 'workflow_dispatch' && inputs.seed || '' }}
         run: node scripts/update.mjs
 
       - name: Commit new data
