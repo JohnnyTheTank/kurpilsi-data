@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KurPilsi – paskyros ir duomenų ištrynimas</title>
+  <style>
+    :root { --primary: #3BA3DC; --bg: #F2F8FC; --surface: #FFFFFF; --fg: #12202B; --muted: #5A6B78; --line: #D6E6F1; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #140A20; --surface: #1E1030; --fg: #EEE8F6; --muted: #A99BBE; --line: #33224A; --primary: #6CC4F2; } }
+    body { margin: 0; font: 15px/1.55 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+    main { max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    h2 { font-size: 17px; margin: 0 0 8px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 16px 0; }
+    .card p:last-child, .card ol:last-child, .card ul:last-child { margin-bottom: 0; }
+    ol, ul { padding-left: 22px; }
+    li { margin: 3px 0; }
+    a { color: var(--primary); }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>⛽ KurPilsi – paskyros ir duomenų ištrynimas</h1>
+  <p class="muted">Programėlė „KurPilsi – degalų kainos“ (lt.kurpilsi.app)</p>
+
+  <div class="card">
+    <h2>Kur saugoma jūsų paskyra</h2>
+    <p>KurPilsi paskyra (vartotojo vardas, rodomas vardas, slaptažodžio maiša ir nustatymai – mėgstamiausi tinklai,
+       kuras, vieta pranešimams) saugoma <b>tik jūsų telefone</b>. Mes jos nesiunčiame į jokį serverį, todėl jūsų
+       duomenų neturime ir negalime jų peržiūrėti.</p>
+  </div>
+
+  <div class="card">
+    <h2>Kaip ištrinti paskyrą ir visus duomenis</h2>
+    <ol>
+      <li>Atidarykite KurPilsi ir prisijunkite.</li>
+      <li>Spauskite <b>⚙ Nustatymai</b>.</li>
+      <li>Lango apačioje spauskite <b>Ištrinti paskyrą</b>, įveskite slaptažodį ir patvirtinkite <b>Ištrinti visam laikui</b>.</li>
+    </ol>
+    <p>Paskyra ir visi jos nustatymai ištrinami iš karto ir visam laikui.</p>
+    <p><b>Jei nebeturite programėlės ar pamiršote slaptažodį:</b> telefone atidarykite
+       <i>Nustatymai → Programos → KurPilsi → Saugykla → Išvalyti duomenis</i> arba tiesiog pašalinkite programėlę –
+       taip ištrinami visi KurPilsi duomenys telefone.</p>
+  </div>
+
+  <div class="card">
+    <h2>Kas neištrinama</h2>
+    <ul>
+      <li><b>Pirkiniai ir prenumeratos.</b> Juos tvarko „Google Play“ ir jie susieti su jūsų „Google“ paskyra.
+          Ištrynus KurPilsi paskyrą, <b>prenumerata savaime neatšaukiama</b> – atšaukite ją
+          <a href="https://play.google.com/store/account/subscriptions">„Google Play“ → Mokėjimai ir prenumeratos → Prenumeratos</a>.</li>
+      <li><b>Reklamų duomenys.</b> Juos tvarko „Google AdMob“ pagal
+          <a href="https://policies.google.com/technologies/partner-sites">„Google“ taisykles</a>.
+          Reklamų sutikimą galite pakeisti programėlės nustatymuose.</li>
+    </ul>
+  </div>
+
+  <p class="muted">Daugiau informacijos – programėlės privatumo politikoje (Nustatymai → Privatumo politika).</p>
+</main>
+</body>
+</html>
