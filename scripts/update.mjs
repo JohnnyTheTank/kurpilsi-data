@@ -23,6 +23,7 @@ const DEADLINE = '14:00';                           // after this a working day 
 const MIN_STATIONS = 500;
 const MIN_PRICE = 0.5, MAX_PRICE = 4;
 const MAX_BAD_PRICE_SHARE = 0.02;                   // more than 2 % unrealistic prices = broken data
+const MIN_PRICED_SHARE = 0.6;                       // weekend lists have ~10 % prices (the rest null) - not a full day
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const OUT = path.join(ROOT, 'public');
@@ -127,6 +128,7 @@ function validate(json) {
   if (!dataDate) problems.push('nerasta duomenų data');
   if (stations.size < MIN_STATIONS) problems.push(`per mažai degalinių: ${stations.size} (reikia > ${MIN_STATIONS})`);
   if (!priced) problems.push('nėra nė vienos kainos');
+  else if (priced / data.length < MIN_PRICED_SHARE) problems.push(`per mažai kainų: ${priced} iš ${data.length} įrašų (reikia ≥ ${MIN_PRICED_SHARE * 100} %)`);
   else if (bad / priced > MAX_BAD_PRICE_SHARE) problems.push(`nerealių kainų: ${bad} iš ${priced} (leidžiama ${MIN_PRICE}–${MAX_PRICE} €/l)`);
   return { ok: problems.length === 0, problems, dataDate, stations: stations.size, records: data.length, priced, bad };
 }
