@@ -1,5 +1,7 @@
 # kurpilsi-data
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=lithuania-fuel-prices)
+
 Daily Lithuanian fuel prices for the **KurPilsi** app, published with GitHub Pages.
 
 Source: Lietuvos energetikos agentūra (LEA), [degalukainos.ena.lt](https://degalukainos.ena.lt/). Prices exclude loyalty-card discounts.
